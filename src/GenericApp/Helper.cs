@@ -2,6 +2,7 @@ using System;
 
 public static class Helper
 {
+    // Получение значения
     public static void Swap<T>(ref T a, ref T b)
     {
         T temp = a;
@@ -9,6 +10,7 @@ public static class Helper
         b = temp;
     }
 
+    // Метод для вывода массива любого типа
     public static void PrintArray<T>(T[] array)
     {
         Console.Write("[ ");

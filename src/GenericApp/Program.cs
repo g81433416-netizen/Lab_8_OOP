@@ -4,8 +4,10 @@ class Program
 {
     static void Main()
     {
+        //обобщенный класс
         Console.WriteLine("=== STEP 7: WITHOUT GENERICS ===");
-
+        
+         // Создаём хранилище для int
         IntStorage intStorage = new IntStorage();
         intStorage.Set(100);
         Console.WriteLine(intStorage.Get());
@@ -14,37 +16,40 @@ class Program
         stringStorage.Set("Hello Generics");
         Console.WriteLine(stringStorage.Get());
 
-
         Console.WriteLine("\n=== STEP 8: GENERICS ===");
-
+        
+        //хранилище для инт
         Storage<int> intGen = new Storage<int>();
         intGen.Set(200);
         Console.WriteLine(intGen.Get());
-
+        
+        //хранилище для стринг
         Storage<string> strGen = new Storage<string>();
         strGen.Set("Generic String");
         Console.WriteLine(strGen.Get());
 
-
+        //обобщенные методы
         Console.WriteLine("\n=== STEP 9: METHODS ===");
 
         int a = 5, b = 10;
+        // Передаём по ссылке (ref)
         Helper.Swap(ref a, ref b);
         Console.WriteLine($"Swap: a={a}, b={b}");
 
+        // Тест метода вывода массива
         int[] nums = { 1, 2, 3 };
         Helper.PrintArray(nums);
 
         string[] words = { "A", "B", "C" };
         Helper.PrintArray(words);
 
-
+        //ограничения типов
         Console.WriteLine("\n=== STEP 10: CONSTRAINTS ===");
 
         Console.WriteLine(Calculator.Max(5, 9));
         Console.WriteLine(Calculator.Max("apple", "banana"));
 
-
+        //репозиторий
         Console.WriteLine("\n=== STEP 11: REPOSITORY ===");
 
         Repository<User> users = new Repository<User>();
